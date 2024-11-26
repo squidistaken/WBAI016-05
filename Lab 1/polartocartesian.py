@@ -1,7 +1,7 @@
 import math
 
 
-def get_input_coordinates() -> tuple[float, float]:
+def get_input_coordinates() -> tuple[float]:
     """Function that gets the input from the user.
 
     Returns:
@@ -11,7 +11,7 @@ def get_input_coordinates() -> tuple[float, float]:
     return input_1, input_2
 
 
-def convert_to_cartesian(r: float, theta: float) -> tuple[float, float]:
+def convert_to_cartesian(r: float, theta: float) -> tuple[float]:
     """Calculates the Cartesian coordinate (x, y) from a
     Polar coordinate (r, theta).
 

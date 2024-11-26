@@ -1,7 +1,7 @@
 import math
 
 
-def take_sinusoids_input() -> tuple[int, list[float, float]]:
+def take_sinusoids_input() -> tuple[int, list[float]]:
     """Takes the sinusoids inputs and maps them onto variables
     so they can be used for the calculations.
 
@@ -19,7 +19,7 @@ def take_sinusoids_input() -> tuple[int, list[float, float]]:
     return frequency, sinusoids_list
 
 
-def convert_to_polar(x: int, y: int) -> tuple[float, float]:
+def convert_to_polar(x: int, y: int) -> tuple[float]:
     """Calculates the Polar cordinate (r, theta) from a
     Cartesian coordinate (x, y).
 
@@ -35,7 +35,7 @@ def convert_to_polar(x: int, y: int) -> tuple[float, float]:
     return r, theta
 
 
-def convert_to_cartesian(r: float, theta: float) -> tuple[float, float]:
+def convert_to_cartesian(r: float, theta: float) -> tuple[float]:
     """Calculates the Cartesian coordinate (x, y) from a
     Polar coordinate (r, theta).
 
@@ -51,8 +51,7 @@ def convert_to_cartesian(r: float, theta: float) -> tuple[float, float]:
     return x, y
 
 
-def calculate_signal(sinusoids: list[tuple[float, float]]
-                     ) -> tuple[float, float]:
+def calculate_signal(sinusoids: list[tuple[float]]) -> tuple[float]:
     """Calculates the amplitude A and phase ϕ of signal
     a given list of sinusoids with the same frequency.
 
