@@ -21,25 +21,48 @@ def get_sinusoids_frequencies() -> list[int]:
 
 
 # rename this function to something more clever
-def do_math(frequencies: list[int]) -> list[int]:
+def calculate_product(frequencies: list[int]) -> list[int]:
+    """docstring
     """
-    input:
-    100
-    100
-    100
-    0
-    output:
-    100
-    300
+    # this is the base case
+    # if there are no frequencies left, return 0, since there is no sum.
+    if not frequencies:
+        return [0]
 
-    calculation:
-    100 + 100 + 100 = 300
-    100 + 100 - 100 = 100
-    100 - 100 + 100 = 100
-    100 - 100 - 100 = -100 <- excluded since negative
+    # recursive case; compute the sums of each value in list frequencies
+    # until we reach base case
+    rest_sums = calculate_product(frequencies[1:])
+
+    # compute sum for current node in frequency, that is
+    # current_node + sums of nodes beneath
+    sum_child_nodes = []
+    current_frequency = frequencies[0]
+    for sum_value in rest_sums:
+        sum_child_nodes.append(sum_value + current_frequency)
+        sum_child_nodes.append(sum_value - current_frequency)
+
+    return sum_child_nodes
+
+
+def filter_negatives(products: list[int]) -> list[int]:
+    """Filter the negative numbers and only return the positive numbers
+    k cool thanks
     """
+    # turn products into a set to avoid duplicates and then turn it back into
+    # a list for iteration in print_products
+    positives = set(product for product in products if product >= 0)
+    return list(sorted(positives))
 
 
+def print_products(products: list[int]) -> None:
+    """docstirng
+    """
+    for product in products:
+        print(product)
 
-fre = get_sinusoids_frequencies()
-do_math(fre)
+
+if __name__ == "__main__":
+    frequencies = get_sinusoids_frequencies()
+    products = calculate_product(frequencies)
+    positives = filter_negatives(products)
+    print_products(positives)
