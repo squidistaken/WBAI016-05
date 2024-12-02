@@ -26,11 +26,17 @@ def multipath_fading(dr: int, dx: int, x: int) -> float:
     Returns:
         float: _description_
     """
+    # Time delay from original signal.
     t1 = x / SPEED_OF_LIGHT
+
+    # Distances
     d1 = math.sqrt(dr**2 + dx**2)
     d2 = math.sqrt((x - dr)**2 + dx**2)
+
+    # Time delay from reflected signal.
     t2 = (d1 + d2) / SPEED_OF_LIGHT
 
+    # Identity for sum of cosines.
     amplitude = abs(2 * math.cos(math.pi * FREQUENCY * (t2 - t1)))
 
     return amplitude
