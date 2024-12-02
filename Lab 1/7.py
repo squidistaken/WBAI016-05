@@ -51,7 +51,12 @@ def print_amplitude(n: int):
     print("{:.2f}".format(n))
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Main routine function."""
     coords = get_coordinates()
     amplitude = multipath_fading(coords[0], coords[1], coords[2])
     print_amplitude(amplitude)
+
+
+if __name__ == "__main__":
+    main()

@@ -42,7 +42,7 @@ def print_output_coordinates(left_value: float, right_value: float) -> None:
 
 
 def main() -> None:
-    """Main routine function"""
+    """Main routine function."""
     r, t = get_input_coordinates()
     x, y = convert_to_cartesian(r, t)
     print_output_coordinates(x, y)
