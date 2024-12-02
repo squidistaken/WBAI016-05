@@ -1,3 +1,4 @@
+"""Sum of sinusoids of the same frequency"""
 import math
 
 

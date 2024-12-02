@@ -1,3 +1,6 @@
+"""Aliasing"""
+
+
 def get_frequencies() -> tuple[int]:
     """Get signal frequency (f0) and sampling frequency (fs) from user input.
 

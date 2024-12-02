@@ -1,3 +1,6 @@
+"Products of sinusoids"
+
+
 def get_sinusoids_frequencies() -> list[int]:
     """Get sinusoid frequencies from user input.
 
