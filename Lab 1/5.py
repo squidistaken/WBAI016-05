@@ -1,4 +1,4 @@
-"Products of sinusoids"
+"""Products of sinusoids"""
 
 
 def get_sinusoids_frequencies() -> list[int]:
@@ -74,8 +74,13 @@ def print_numbers(nums: list[int]) -> None:
         print(n)
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Main routine function."""
     frequencies = get_sinusoids_frequencies()
     products = products_of_sinusoids(frequencies)
     positives = filter_negatives(products)
     print_numbers(positives)
+
+
+if __name__ == "__main__":
+    main()

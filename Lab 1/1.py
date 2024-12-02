@@ -41,6 +41,12 @@ def print_output_coordinates(left_value: float, right_value: float) -> None:
     print(f"{left_value:.2f} {right_value:.2f}")
 
 
-x, y = get_input_coordinates()
-r, t = convert_to_polar(x, y)
-print_output_coordinates(r, t)
+def main() -> None:
+    """Main routine function"""
+    x, y = get_input_coordinates()
+    r, t = convert_to_polar(x, y)
+    print_output_coordinates(r, t)
+
+
+if __name__ == "__main__":
+    main()

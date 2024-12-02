@@ -29,6 +29,11 @@ def get_new_frequency(f0: int, fs: int) -> int:
     return fa
 
 
-sgnl, smpling = get_frequencies()
+def main() -> None:
+    """Main routine function."""
+    sgnl, smpling = get_frequencies()
+    print(get_new_frequency(sgnl, smpling))
 
-print(get_new_frequency(sgnl, smpling))
+
+if __name__ == "__main__":
+    main()

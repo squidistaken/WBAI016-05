@@ -41,6 +41,12 @@ def print_output_coordinates(left_value: float, right_value: float) -> None:
     print(f"{left_value:.2f} {right_value:.2f}")
 
 
-r, t = get_input_coordinates()
-x, y = convert_to_cartesian(r, t)
-print_output_coordinates(x, y)
+def main() -> None:
+    """Main routine function"""
+    r, t = get_input_coordinates()
+    x, y = convert_to_cartesian(r, t)
+    print_output_coordinates(x, y)
+
+
+if __name__ == "__main__":
+    main()

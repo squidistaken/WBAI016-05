@@ -96,6 +96,12 @@ def format_signal(amplitude: float, phase: float, frequency: int) -> str:
     return f"x(t)={amplitude:.2f}{signal_function}"
 
 
-frequency, sinusoids_list = take_sinusoids_input()
-amplitude, phase = calculate_signal(sinusoids_list)
-print(format_signal(amplitude, phase, frequency))
+def main() -> None:
+    """Main routine function."""
+    frequency, sinusoids_list = take_sinusoids_input()
+    amplitude, phase = calculate_signal(sinusoids_list)
+    print(format_signal(amplitude, phase, frequency))
+
+
+if __name__ == "__main__":
+    main()

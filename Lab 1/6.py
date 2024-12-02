@@ -29,5 +29,11 @@ def nyquist_rate(frequencies: list[int]) -> int:
     return sum(frequencies) * 2
 
 
-frequencies = get_sinusoids_frequencies()
-print(nyquist_rate(frequencies))
+def main() -> None:
+    """Main routine function."""
+    frequencies = get_sinusoids_frequencies()
+    print(nyquist_rate(frequencies))
+
+
+if __name__ == "__main__":
+    main()
