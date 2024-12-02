@@ -24,7 +24,7 @@ def multipath_fading(dr: int, dx: int, x: int) -> float:
         x (int): x coordinate of receivor.
 
     Returns:
-        float: _description_
+        float: Amplitude.
     """
     # Time delay from original signal.
     t1 = x / SPEED_OF_LIGHT
