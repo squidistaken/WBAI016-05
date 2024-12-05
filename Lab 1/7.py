@@ -15,7 +15,7 @@ def get_coordinates() -> tuple[int]:
     return (dr, dt, x)
 
 
-def multipath_fading(dr: int, dx: int, x: int) -> float:
+def multipath_fading(dr: int, dt: int, x: int) -> float:
     """Calculate amplitude of a received signal via multipath fading.
 
     Args:
@@ -30,8 +30,8 @@ def multipath_fading(dr: int, dx: int, x: int) -> float:
     t1 = x / SPEED_OF_LIGHT
 
     # Distances
-    d1 = math.sqrt(dr**2 + dx**2)
-    d2 = math.sqrt((x - dr)**2 + dx**2)
+    d1 = math.sqrt(dr**2 + dt**2)
+    d2 = math.sqrt((x - dr)**2 + dt**2)
 
     # Time delay from reflected signal.
     t2 = (d1 + d2) / SPEED_OF_LIGHT
