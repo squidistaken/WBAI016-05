@@ -16,7 +16,7 @@ def convert_to_polar(x: int, y: int) -> tuple[float]:
     """Calculates the Polar cordinate (r, theta) from a
     Cartesian coordinate (x, y).
 
-    Arguments:
+    Args:
         x (int): x-coordinate of the Cartesian coordinate.
         y (int): y-coordinate of the Cartesian coordinate.
 
@@ -31,12 +31,9 @@ def convert_to_polar(x: int, y: int) -> tuple[float]:
 def print_output_coordinates(left_value: float, right_value: float) -> None:
     """Formats and prints the given arguments as coordinates.
 
-    Arguments:
+    Args:
         left_value (float): the value on the left side of the coordinate.
         right_value (float): the value on the right side of the coordinate.
-
-    Returns:
-        None
     """
     print(f"{left_value:.2f} {right_value:.2f}")
 
