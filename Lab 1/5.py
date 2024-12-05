@@ -26,17 +26,17 @@ def products_of_sinusoids(frequencies: list[int]) -> list[int]:
     Returns:
         list[int]: List of calculated frequencies.
     """
-    # Base case: If there are no frequencies left, return [0] as there is no
+    # base case: if there are no frequencies left, return [0] as there is no
     # sum.
     if not frequencies:
         return [0]
 
-    # Recursive case: Compute the sums of each value in the list until we reach
+    # recursive case: compute the sums of each value in the list until we reach
     # the base case.
     rest_sums = products_of_sinusoids(frequencies[1:])
 
-    # Compute the sum for current node in frequency;
-    # current_node + sums of node beneath
+    # Ccmpute the sum for current node in frequency;
+    # current_node + and - sums of node beneath
     sum_child_nodes = []
     current_frequency = frequencies[0]
 

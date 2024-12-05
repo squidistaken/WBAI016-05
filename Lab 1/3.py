@@ -24,7 +24,7 @@ def convert_to_polar(x: int, y: int) -> tuple[float]:
     """Calculates the Polar cordinate (r, theta) from a
     Cartesian coordinate (x, y).
 
-    Arguments:
+    Args:
         x (int): x-coordinate of the Cartesian coordinate.
         y (int): y-coordinate of the Cartesian coordinate.
 
@@ -40,7 +40,7 @@ def convert_to_cartesian(r: float, theta: float) -> tuple[float]:
     """Calculates the Cartesian coordinate (x, y) from a
     Polar coordinate (r, theta).
 
-    Arguments:
+    Args:
         r (float): r of the Polar coordinate.
         theta (float): y-coordinate of the Cartesian coordinate.
 
@@ -56,7 +56,7 @@ def calculate_signal(sinusoids: list[tuple[float]]) -> tuple[float]:
     """Calculates the amplitude A and phase ϕ of signal
     a given list of sinusoids with the same frequency.
 
-    Arguments:
+    Args:
         sinusoids: list containing the amplitude Ai and phase ϕi
                    for the i-th sinusoid in the list.
 
@@ -89,6 +89,7 @@ def format_signal(amplitude: float, phase: float, frequency: int) -> str:
     Returns:
         formatted string of x(t) as: x(t)=Acos(2πft+ϕ).
     """
+    # format value that starts with 0.00 to 0.00 if rounding is insignificant
     if round(amplitude, 3) == 0.00:
         return f"x(t)={amplitude:.2f}"
 

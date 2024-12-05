@@ -42,7 +42,7 @@ def multipath_fading(dr: int, dt: int, x: int) -> float:
     return amplitude
 
 
-def print_amplitude(n: int):
+def print_amplitude(n: int) -> None:
     """Print the given amplitude.
 
     Args:
