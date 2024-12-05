@@ -21,7 +21,7 @@ def multipath_fading(dr: int, dt: int, x: int) -> float:
     Args:
         dr (int): x coordinate of reflector.
         dt (int): y coordinate of reflector.
-        x (int): x coordinate of receivor.
+        x (int): x coordinate of receiver.
 
     Returns:
         float: Amplitude.
