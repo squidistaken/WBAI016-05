@@ -1,7 +1,7 @@
 """2.1 FIR Filter"""
 
 
-def readSignal() -> tuple[list, int]:
+def read_signal() -> tuple[list, int]:
     """Read the input signal as described in the problem examples.
     Taken from template.py
 
@@ -14,8 +14,8 @@ def readSignal() -> tuple[list, int]:
     return signal, length
 
 
-def calculation(fs: list[int], fl: int,
-                ds: list[int], dl: int) -> tuple[int, list]:
+def find_response(fs: list[int], fl: int,
+                  ds: list[int], dl: int) -> tuple[int, list]:
     """Finds the response y[n] of kernal h[n] of an FIR filter and a
     discrete input signal x[n]. The response if found by feeding the FIR
     filter the discrete signal x[n].
@@ -52,7 +52,7 @@ def calculation(fs: list[int], fl: int,
     return len(y_n), y_n
 
 
-def printSignal(length: int, signal: list[int]) -> None:
+def print_signal(length: int, signal: list[int]) -> None:
     """Formats and prints a signal given in arguments.
     Taken and modified from template.py.
 
@@ -65,12 +65,12 @@ def printSignal(length: int, signal: list[int]) -> None:
 
 def main() -> None:
     """Main function loop."""
-    fir_signal, fir_length = readSignal()
-    discrete_signal, discrete_length = readSignal()
-    r_length, r_signal = calculation(
+    fir_signal, fir_length = read_signal()
+    discrete_signal, discrete_length = read_signal()
+    r_length, r_signal = find_response(
         fir_signal, fir_length, discrete_signal, discrete_length
     )
-    printSignal(r_length, r_signal)
+    print_signal(r_length, r_signal)
 
 
 if __name__ == "__main__":
