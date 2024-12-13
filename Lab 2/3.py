@@ -1,5 +1,4 @@
 """2.3 Inverse of an FIR Filter"""
-import numpy as np
 
 
 def read_signal() -> tuple[list, int]:
@@ -38,16 +37,30 @@ def find_response(ds: list[int], dl: int,
         row = [0] * idx + ds + [0] * (hl - 1 - idx)
         X.append(row)
 
-    # We get the transpose of all rows of X here, so that for any row i in X,
-    # multiplying by h and getting the sum will get you y[i].
-    X = np.array(X).T
+    X.append([0] * len(X[0]))
+    X_t = [[X[j][i] for j in range(len(X))] for i in range(len(X[0]))]
+    h = [0] * len(X_t)
+    for i in range(len(X_t)):
+        # Break early, so that h[i] /= X_t[i][i] doesn't divide by zero.
+        if i == hl:
+            break
+        h[i] = os[i]
+        for j in range(i):
+            h[i] -= X_t[i][j] * h[j]
+        h[i] /= X_t[i][i]
 
-    h, _, _, _ = np.linalg.lstsq(X, np.array(os), rcond=None)
-    # Reconstruct y, and if it is the same there is filter omg
-    reconstructed_y = X @ h
-    if np.allclose(reconstructed_y, np.array(os)):
-        # Unreadable one liner that turns h into a list with ints
-        return h.round().astype(int).tolist()
+    reconstructed_y = []
+    for i in range(len(X_t)):
+        y_i = 0
+        for j in range(len(X_t[i])):
+            y_i += X_t[i][j] * h[j]
+        reconstructed_y.append(y_i)
+
+    if reconstructed_y == os:
+        reconstructed_h = []
+        for i in range(hl):
+            reconstructed_h.append(int(h[i]))
+        return reconstructed_h
     else:
         return "NO FIR"
 
