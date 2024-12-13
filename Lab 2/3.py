@@ -15,7 +15,7 @@ def read_signal() -> tuple[list, int]:
 
 
 def find_response(ds: list[int], dl: int,
-                  os: list[int], ol: int) -> tuple[int, list]:
+                  os: list[int], ol: int) -> tuple[int, list] | str:
     """Finds the response y[n] of kernal h[n] of an FIR filter and a
     discrete input signal x[n]. The response if found by feeding the FIR
     filter the discrete signal x[n].
@@ -27,28 +27,34 @@ def find_response(ds: list[int], dl: int,
         ol (int): length of the output signal.
 
     Returns:
-        tuple[int, list]: length and signal of response y[n].
+        tuple[int, list] | str: length and signal of response y[n]
+        or NO FIR if there is no FIR filter.
     """
     # Length of filter = length output signal - length input signal + 1
     hl = ol - dl + 1
     X = []
 
+    # Create a M x M matrix of X, where M is len(os)
     for idx in range(hl):
         row = [0] * idx + ds + [0] * (hl - 1 - idx)
         X.append(row)
 
     X.append([0] * len(X[0]))
+    # Create the transpose of matrix X, so that X * h = y
     X_t = [[X[j][i] for j in range(len(X))] for i in range(len(X[0]))]
     h = [0] * len(X_t)
+
     for i in range(len(X_t)):
         # Break early, so that h[i] /= X_t[i][i] doesn't divide by zero.
         if i == hl:
             break
         h[i] = os[i]
+        # Calculate h for every column of X
         for j in range(i):
             h[i] -= X_t[i][j] * h[j]
         h[i] /= X_t[i][i]
 
+    # Reconstruct y with the calculated signal h.
     reconstructed_y = []
     for i in range(len(X_t)):
         y_i = 0
@@ -56,6 +62,8 @@ def find_response(ds: list[int], dl: int,
             y_i += X_t[i][j] * h[j]
         reconstructed_y.append(y_i)
 
+    # If the reconstructed signal y and the output signal y are the same,
+    # return h, else return that there is no FIR.
     if reconstructed_y == os:
         reconstructed_h = []
         for i in range(hl):
