@@ -25,7 +25,7 @@ def get_input_data():
     return input_1, input_2, input_3
 
 
-def compute_fir_response(h_n: list[int], a_x: float, omega_hat: float,
+def compute_fir_response(h_n: list[int], a_x: float, omega_x: float,
                          phi_x: float) -> tuple[float]:
     """Compute the FIR filter's frequency response.
 
@@ -41,13 +41,13 @@ def compute_fir_response(h_n: list[int], a_x: float, omega_hat: float,
     n = range(len(h_n))
 
     # Compute the sum of cosine and sine components.
-    h_s = sum(h_n[_] * math.cos(omega_hat * _) for _ in n)
-    h_c = sum(h_n[_] * math.sin(omega_hat * _) for _ in n)
+    h_s = sum(h_n[_] * math.cos(omega_x * _) for _ in n)
+    h_c = sum(h_n[_] * math.sin(omega_x * _) for _ in n)
 
     # Compute the amplitude of the output signal via the magnitude of the
     # complex response.
     a_y = a_x * math.sqrt(h_c**2 + h_s**2)
-    omega_y = omega_hat
+    omega_y = omega_x
 
     # Compute the output phase, adjusting it to be within the range [-pi, pi].
     phi_y = phi_x - math.atan2(h_c, h_s)
