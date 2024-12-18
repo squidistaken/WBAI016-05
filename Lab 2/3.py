@@ -15,7 +15,7 @@ def read_signal() -> tuple[list, int]:
 
 
 def find_response(ds: list[int], dl: int,
-                  os: list[int], ol: int) -> tuple[int, list] | str:
+                  os: list[int], ol: int) -> list | str:
     """Finds the response y[n] of kernal h[n] of an FIR filter and a
     discrete input signal x[n]. The response if found by feeding the FIR
     filter the discrete signal x[n].
@@ -27,7 +27,7 @@ def find_response(ds: list[int], dl: int,
         ol (int): length of the output signal.
 
     Returns:
-        tuple[int, list] | str: length and signal of response y[n]
+        list | str: signal of response y[n]
         or NO FIR if there is no FIR filter.
     """
     # Length of filter = length output signal - length input signal + 1
