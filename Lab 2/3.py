@@ -15,7 +15,7 @@ def read_signal() -> tuple[list, int]:
 
 
 def find_filter(ds: list[int], dl: int,
-                os: list[int], ol: int) -> list | str:
+                os: list[int], ol: int) -> list[int]:
     """Finds the unknown system h[n] when feeding input signal x[n]
     into the system and obtaining output signal y[n]. This function
     decides whether the unknown system h[n] is a FIR filter.
@@ -27,8 +27,7 @@ def find_filter(ds: list[int], dl: int,
         ol (int): length of the output signal.
 
     Returns:
-        list | str: signal of response y[n]
-        or NO FIR if there is no FIR filter.
+        list[int]: impulse response h[n] of the system.
     """
     # Length of filter = length output signal - length input signal + 1
     hl = ol - dl + 1
@@ -70,7 +69,7 @@ def find_filter(ds: list[int], dl: int,
             reconstructed_h.append(int(h[i]))
         return reconstructed_h
     else:
-        return "NO FIR"
+        return []
 
 
 def print_signal(length: int, signal: list[int]) -> None:
@@ -81,6 +80,9 @@ def print_signal(length: int, signal: list[int]) -> None:
         length (int): length of the given signal.
         signal (list[int]): signal of the given signal.
     """
+    if length == 0:
+        print("NO FIR")
+        return
     print(f"{length}: {signal}")
 
 
@@ -91,10 +93,7 @@ def main() -> None:
     output = find_filter(
         discrete_signal, discrete_length, output_signal, output_length
     )
-    if isinstance(output, list):
-        print_signal(len(output), output)
-    elif isinstance(output, str):
-        print(output)
+    print_signal(len(output), output)
 
 
 if __name__ == "__main__":
