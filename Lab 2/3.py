@@ -14,11 +14,11 @@ def read_signal() -> tuple[list, int]:
     return signal, length
 
 
-def find_response(ds: list[int], dl: int,
-                  os: list[int], ol: int) -> list | str:
-    """Finds the response y[n] of kernal h[n] of an FIR filter and a
-    discrete input signal x[n]. The response if found by feeding the FIR
-    filter the discrete signal x[n].
+def find_filter(ds: list[int], dl: int,
+                os: list[int], ol: int) -> list | str:
+    """Finds the unknown system h[n] when feeding input signal x[n]
+    into the system and obtaining output signal y[n]. This function
+    decides whether the unknown system h[n] is a FIR filter.
 
     Args:
         ds (list[int]): signal of the discrete input signal.
@@ -88,7 +88,7 @@ def main() -> None:
     """Main function loop."""
     discrete_signal, discrete_length = read_signal()
     output_signal, output_length = read_signal()
-    output = find_response(
+    output = find_filter(
         discrete_signal, discrete_length, output_signal, output_length
     )
     if isinstance(output, list):
