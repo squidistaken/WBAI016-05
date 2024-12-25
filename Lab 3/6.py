@@ -1,0 +1,3 @@
+"""Pattern matching using a 2D Pearson correlator"""
+
+...
