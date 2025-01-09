@@ -7,36 +7,11 @@ def read_signal() -> list[int]:
     """Read signal from user input.
 
     Returns:
-        list[int]: Signal.
+        list[int]: Signal x[n].
     """
     input_line = input().strip()
     signal = list(map(int, input_line.split(':')[1].strip()[1:-1].split(',')))
     return signal
-
-
-def discrete_fourier_transform(signal: list[int]) -> list[complex]:
-    """Computes the discrete fourier transformation of a signal by using a
-    Vandermonde matrix.
-
-    Args:
-        signal (list[int]): Given signal x[n].
-
-    Returns:
-        list[complex]: The Fourier-transformed signals as a list of complex
-        numbers.
-    """
-    signal_len = len(signal)
-
-    # Get primitive n-th root of unity.
-    omega = cmath.exp(-2j * cmath.pi / signal_len)
-    complex_numbers = []
-
-    # Compute each element of the DFT.
-    for i in range(signal_len):
-        value = sum(omega**(i * j) * signal[j] for j in range(signal_len))
-        complex_numbers.append(value)
-
-    return complex_numbers
 
 
 def fourier_recursion(signal: list[int]) -> list[complex]:
@@ -63,7 +38,7 @@ def fourier_recursion(signal: list[int]) -> list[complex]:
                    for k in range(N // 2)]
 
     # Return both the addition and subtraction of the first half and second
-    # half in the FFT equation.
+    # half in the FFT equation, so that it returns e.g. 0 and 2 at once.
     return [even_elements[k] + second_half[k] for k in range(N // 2)] \
         + [even_elements[k] - second_half[k] for k in range(N // 2)]
 
@@ -81,11 +56,10 @@ def fast_fourier_transform(signal: list[int]) -> list[complex]:
     # If length N of the signal is not a power of two, pad the input.
     n = len(signal)
     if not math.log2(n).is_integer():
-        # Calculate next power of two through math.ceil
+        # Calculate next power of two through some math.
         next_power = math.ceil(math.log2(n))
         signal += [0] * ((2 ** next_power) - n)
 
-    # Perform the recursion through separate function.
     complex_numbers = fourier_recursion(signal)
     return complex_numbers
 
