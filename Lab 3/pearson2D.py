@@ -5,14 +5,32 @@ FORWARD = 1
 REVERSE = -1
 THRESHOLD = 0.9
 
+
 class GrayImage:
-    def __init__(self, width, height, data):
-        # Initialize the GrayImage object with width, height, and data
+    """Custom GrayImage object class."""
+
+    def __init__(self, width: int, height: int, data: np.ndarray) -> None:
+        """Initialize the GrayImage object with width, height, and data.
+
+        Args:
+            width (int): Width of the image.
+            height (int): Height of the image.
+            data (np.ndarray): Data of the image.
+        """
         self.width = width
         self.height = height
         self.data = data
 
-def readPGM(filename):
+
+def readPGM(filename: str) -> GrayImage:
+    """Reads a .pgm file and returns a GrayImage of the .pgm image.
+
+    Args:
+        filename (str): Name of the file.
+
+    Returns:
+        GrayImage: Converted GrayImage object from the original image file.
+    """
     # Open the image file
     image = Image.open(filename)
     # Convert the image to grayscale
@@ -25,35 +43,48 @@ def readPGM(filename):
     img = GrayImage(width, height, data)
     return img
 
-def writePGM(filename, img):
+
+def writePGM(filename: str, img: GrayImage) -> None:
+    """Saves the result of the program.
+
+    Args:
+        filename (str): Name of the file.
+        img (GrayImage): Result of the program's computation.
+    """
     # Create an image from the GrayImage data
     image = Image.fromarray(img.data)
     # Save the image to a file
     image.save(filename)
 
-def mirror(image):
-    # Convert the GrayImage data to a numpy array
-    image = np.array(img.data)
-    # Reflect each row of the image
-    image = np.fliplr(image)
-    # Reflect the rows of the image
-    image = np.flipud(image)
-    return image
 
-def powerOfTwo(n):
-    # Calculate the smallest power of two greater than or equal to n
+def powerOfTwo(n: int) -> int:
+    """Calculate the smallest power of two greater than or equal to n.
+
+    Args:
+        n (int): Number of which to calculate the nearest power of two for.
+
+    Returns:
+        int: The smallest power of two greater or equal to n.
+    """
     return 2**np.ceil(np.log2(n))
 
 ##############################################
-'''
-This function computes an in-place complex-to-complex FFT
-x and y are the real and imaginary arrays of 2^m points.
-dir =  FORWARD gives forward transform
-dir =  REVERSE gives reverse transform
-'''
 
-def fft1D(direction, re, im):
-    # Calculate the length of the input arrays and the number of bits needed to represent that length
+
+def fft1D(direction: int, re: np.ndarray, im: np.ndarray) -> tuple[np.ndarray]:
+    """Performs a Fast Fourier Transformation in 1D.
+
+    Args:
+        direction (int): Direction of the FFT. Either 1 = FORWARD or
+        -1 = REVERSE.
+        re (np.ndarray): Real part of the image.
+        im (np.ndarray): Imaginary part of the image.
+
+    Returns:
+        tuple[np.ndarray]: Tuple of the real and imaginary parts of the image.
+    """
+    # Calculate the length of the input arrays and the number of bits needed
+    # to represent that length
     len_ = len(re)
     bits = int(np.log2(len_))
 
@@ -110,33 +141,53 @@ def fft1D(direction, re, im):
 
     return re, im
 
-##############################################
-######### YOU HAVE TO IMPLEMENT THIS #########
-##############################################
-'''
-Perform a 2D FFT inplace given a complex 2D array
-The direction dir can be FORWARD or REVERSE.
-'''
 
-def fft2D(direction, re, im):
-    '''YOU HAVE TO IMPLEMENT THE BODY OF THIS FUNCTION YOURSELF'''
-    '''YOU CAN USE THE fft1D() FUNCTION ABOVE'''
+def fft2D(direction: int, re: np.ndarray, im: np.ndarray) -> tuple[np.ndarray]:
+    """Performs a Fast Fourier Transformation in 2D.
 
-    # 1) Get the shape of the real part of the image
+    Args:
+        direction (int): Direction of the FFT. Either 1 = FORWARD or
+        -1 = REVERSE.
+        re (np.ndarray): Real part of the image.
+        im (np.ndarray): Imaginary part of the image.
 
-    # 2) Perform 1D FFT on each row of the real and imaginary parts of the image
-    
-    # 3) Initialize arrays to hold the real and imaginary parts of the column transform
-    
-    # 4) Perform 1D FFT on each column of the real and imaginary parts of the image
-    
+    Returns:
+        tuple[np.ndarray]: Tuple of the real and imaginary parts of the image.
+    """
+    # 1) Get the shape of the real part of the image`
+    rows, columns = re.shape
+    # 2) Perform 1D FFT on each row of the real and imaginary parts of the
+    # image
+    for row in range(rows):
+        re[row], im[row] = fft1D(direction, re[row], im[row])
+    # 3) Initialize arrays to hold the real and imaginary parts of the column
+    # transform
+    col_re, col_im = np.zeros((columns, rows)), np.zeros((columns, rows))
+    # 4) Perform 1D FFT on each column of the real and imaginary parts of the
+    # image
+    for column in range(columns):
+        col_re[column], col_im[column] = (
+            fft1D(direction, re[:, column], im[:, column])
+        )
 
 ##############################################
-##############################################
-##############################################
 
-def fftCorrelator(image, mask, corrWidth, corrHeight):
-    # Calculate the width and height for the FFT, which should be a power of two
+
+def fftCorrelator(image: GrayImage, mask: GrayImage,
+                  corrWidth: int, corrHeight: int) -> np.ndarray:
+    """Finds the correlation of the FFT transformations.
+
+    Args:
+        image (GrayImage): GrayImage object of the image.
+        mask (GrayImage): GrayImage object of the mask.
+        corrWidth (int): Width of the correlation result.
+        corrHeight (int): Height of the correlation result.
+
+    Returns:
+        np.ndarray: Correlation array.
+    """
+    # Calculate the width and height for the FFT, which should be a power of
+    # two
     width = int(powerOfTwo(image.width + mask.width - 1))
     height = int(powerOfTwo(image.height + mask.height - 1))
 
@@ -171,15 +222,26 @@ def fftCorrelator(image, mask, corrWidth, corrHeight):
 
 ##############################################
 
-def prefSum(width, height, im):
+
+def prefSum(width: int, height: int, im: np.ndarray) -> np.ndarray:
+    """Computes the prefix sum for an image.
+
+    Args:
+        width (int): Width of the image.
+        height (int): Height of the image.
+        im (np.ndarray): Data of the image.
+
+    Returns:
+        np.ndarray: Prefix sum of the image.
+    """
     # Initialize a zero matrix of the same size as the image
     ps = np.zeros((height, width), dtype=int)
-    
+
     # Compute the prefix sum for the first row
     ps[0, 0] = im[0, 0]
     for c in range(1, width):
         ps[0, c] = im[0, c] + ps[0, c-1]
-    
+
     # Compute the prefix sum for the remaining rows
     for r in range(1, height):
         # Compute the prefix sum for the first column
@@ -189,15 +251,26 @@ def prefSum(width, height, im):
             ps[r, c] = ps[r-1, c] + ps[r, c-1] - ps[r-1, c-1] + im[r, c]
     return ps
 
-def prefSquaredSum(width, height, im):
+
+def prefSquaredSum(width: int, height: int, im: np.ndarray) -> np.ndarray:
+    """Computes the prefix squared sum for an image.
+
+    Args:
+        width (int): Width of the image.
+        height (int): Height of the image.
+        im (np.ndarray): Data of the image.
+
+    Returns:
+        np.ndarray: Prefix squared sum of the image.
+    """
     # Initialize a zero matrix of the same size as the image
     ps = np.zeros((height, width), dtype=int)
-    
+
     # Compute the prefix sum of squares for the first row
     ps[0, 0] = im[0, 0]**2
     for c in range(1, width):
         ps[0, c] = im[0, c]**2 + ps[0, c-1]
-    
+
     # Compute the prefix sum of squares for the remaining rows
     for r in range(1, height):
         # Compute the prefix sum of squares for the first column
@@ -207,7 +280,21 @@ def prefSquaredSum(width, height, im):
             ps[r, c] = ps[r-1, c] + ps[r, c-1] - ps[r-1, c-1] + im[r, c]**2
     return ps
 
-def sum(row0, col0, row1, col1, prefsum):
+
+def sum(row0: int, col0: int, row1: int,
+        col1: int, prefsum: np.ndarray) -> int:
+    """Computes the sum of the submatrix.
+
+    Args:
+        row0 (int): Row index of top-left corner of submatrix.
+        col0 (int): Column index of top-left corner of submatrix.
+        row1 (int): Row index of bottom-right corner of submatrix.
+        col1 (int): Column index of bottom=right corner of submatrix.
+        prefsum (np.ndarray): Prefix sum array.
+
+    Returns:
+        int: Computed sum of the submatrix.
+    """
     # Initialize the sum
     s = 0
     # Adjust the row and column indices
@@ -216,37 +303,37 @@ def sum(row0, col0, row1, col1, prefsum):
     row1 -= 1
     col1 -= 1
 
-    # Add and subtract elements from the prefix sum to compute the sum of the submatrix
+    # Add and subtract elements from the prefix sum to compute the sum of
+    # the submatrix
     if 0 <= row1:
-        if 0 <= col1: s += prefsum[row1, col1]
-        if 0 <= col0: s -= prefsum[row1, col0]
+        if 0 <= col1:
+            s += prefsum[row1, col1]
+        if 0 <= col0:
+            s -= prefsum[row1, col0]
     if 0 <= row0:
-        if 0 <= col1: s -= prefsum[row0, col1]
-        if 0 <= col0: s += prefsum[row0, col0]
+        if 0 <= col1:
+            s -= prefsum[row0, col1]
+        if 0 <= col0:
+            s += prefsum[row0, col0]
 
-    return s
-
-def sum0(row0, col0, row1, col1, im):
-    # Initialize the sum
-    s = 0
-    # Compute the sum of the submatrix
-    for r in range(row0, row1):
-        for c in range(col0, col1):
-            s += im[r, c]
-    return s
-
-def sqsum(row0, col0, row1, col1, im):
-    # Initialize the sum
-    s = 0
-    # Compute the sum of squares of the submatrix
-    for r in range(row0, row1):
-        for c in range(col0, col1):
-            s += im[r, c]**2
     return s
 
 ##############################################
 
-def pearsonCorrelator(image, mask, corrWidth, corrHeight):
+
+def pearsonCorrelator(image: GrayImage, mask: GrayImage,
+                      corrWidth: int, corrHeight: int) -> np.ndarray:
+    """Computes the Pearson Correlation.
+
+    Args:
+        image (GrayImage): GrayImage object of the image.
+        mask (GrayImage): GrayImage object of the mask.
+        corrWidth (int): Width of the correlation result.
+        corrHeight (int): Height of the correlation result.
+
+    Returns:
+        np.ndarray: Correlation array.
+    """
     # Get the image and mask data
     im = image.data
     ms = mask.data
@@ -292,11 +379,13 @@ def pearsonCorrelator(image, mask, corrWidth, corrHeight):
             mx = sx/npoints
             my = sy/npoints
 
-            # If the squared sum equals the product of the mean and the sum, set pc to 0
+            # If the squared sum equals the product of the mean and the sum,
+            # set pc to 0
             if (sx2 == mx*sx) or (sy2 == my*sy):
                 pc = 0
             else:
-                # Compute the denominator and the Pearson correlation coefficient
+                # Compute the denominator and the Pearson correlation
+                # coefficient
                 denom = np.sqrt((sx2-mx*sx)*(sy2-my*sy))
                 pc = corr[r, c] - (sx/npoints)*sy
                 pc /= denom
@@ -309,7 +398,19 @@ def pearsonCorrelator(image, mask, corrWidth, corrHeight):
 
 ##############################################
 
-def drawbox(y0, x0, y1, x1, im):
+
+def drawbox(y0: int, x0: int, y1: int, x1: int, im: np.ndarray) -> int:
+    """Draws a box on the image if there is a match.
+
+    Args:
+        y0 (int): y-coordinate of top-left corner.
+        x0 (int): x-coordinate of top-left corner.
+        y1 (int): y-coordinate of bottom-right corner.
+        x1 (int): x-coordinate of bottom-right corner.
+        im (np.ndarray): Data of image.
+
+    Returns:
+        int: Result of newbox, either 0 or 1. """
     # Initialize newbox as 1
     newbox = 1
 
@@ -332,7 +433,20 @@ def drawbox(y0, x0, y1, x1, im):
     # Return newbox
     return newbox
 
-def match(p, mw, mh, pcorr, image):
+
+def match(p: float, mw: int,
+          mh: int, pcorr: np.ndarray, image: GrayImage) -> int:
+    """Match the template in the image and count the number of matches.
+
+    Args:
+        p (float): Threshold.
+        mw (int): Width of the mask.
+        mh (int): Height of the mask.
+        pcorr (np.ndarray): Correlation.
+        image (GrayImage): Image as GrayImage object.
+
+    Returns:
+        int: Number of matches."""
     # Get the image data
     im = image.data
 
@@ -343,7 +457,8 @@ def match(p, mw, mh, pcorr, image):
     for r in range(mh, image.height):
         # Iterate over the range from mw to image width
         for c in range(mw, image.width):
-            # If the correlation at (r, c) is greater than or equal to the threshold
+            # If the correlation at (r, c) is greater than or equal to
+            # the threshold
             if pcorr[r][c] >= THRESHOLD:
                 # Increase count by the result of drawbox function
                 cnt += drawbox(r-mh, c-mw, r, c, im)
@@ -353,7 +468,9 @@ def match(p, mw, mh, pcorr, image):
 
 ##############################################
 
+
 def main():
+    """"Main routine."""
     # Read the input image and mask
     image = readPGM("smb_w11.pgm")
     mask = readPGM("box.pgm")
@@ -373,6 +490,7 @@ def main():
 
     # Write the resulting image with matched boxes
     writePGM("match.pgm", image)
+
 
 if __name__ == "__main__":
     main()

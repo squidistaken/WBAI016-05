@@ -24,27 +24,28 @@ def read_input() -> tuple[int, list[float]]:
     return M, roots
 
 
-def poly_multiplication(poly_1: list[float],
-                        poly_2: list[float]) -> list[float]:
+def poly_multiplication(poly_1: list[float | complex],
+                        poly_2: list[float | complex]
+                        ) -> list[float | complex]:
     """Performs the multiplication of two polynomials.
 
     Args:
-        poly_1 (list[float]): List that represents a polynomial.
-        poly_2 (list[float]): List that represents a polynomial.
+        poly_1 (list[float | complex]): List that represents a polynomial.
+        poly_2 (list[float | complex]): List that represents a polynomial.
 
     Returns:
-        list[float]: The result of the multiplication of the two polynomials.
+        list[float | complex]: The result of the multiplication of the two
+        polynomials.
     """
     length = len(poly_1) + len(poly_2) - 1
     result = [0] * length
     for idx_1, coeff_1 in enumerate(poly_1):
         for idx_2, coeff_2 in enumerate(poly_2):
             result[idx_1 + idx_2] += coeff_1 * coeff_2
-
     return result
 
 
-def z_domain_to_impulse(angles: list[float]) -> list[complex]:
+def z_domain_to_impulse(angles: list[float]) -> list[float | complex]:
     """Gets the corresponding time-domain impulse response
     function h[n] from the roots or zeros of the FIR system X(z).
 
@@ -52,7 +53,7 @@ def z_domain_to_impulse(angles: list[float]) -> list[complex]:
         angles (list[float]): Roots z_k defined as angles.
 
     Returns:
-        list[complex]: List of the complex impulse response function.
+        list[float | complex]: List of the complex impulse response function.
     """
     # Get roots as z_k = e^j*phi_k.
     roots = [cmath.exp(1j * phi) for phi in angles]
@@ -65,12 +66,12 @@ def z_domain_to_impulse(angles: list[float]) -> list[complex]:
     return x_z
 
 
-def print_impulse_response(impulse_response: list[complex]) -> None:
+def print_impulse_response(impulse_response: list[float | complex]) -> None:
     """Prints the impulse response in the correct format.
 
     Args:
-        impulse (list[complex]): List of complex numbers resembling the
-        impulse response function h[n].
+        impulse (list[float | complex]): List of floats and complex numbers
+        resembling the impulse response function h[n].
     """
     h_n = [round(impulse.real, 3) for impulse in impulse_response]
     print(f"{len(h_n)}: [{','.join(f'{x:.2f}' for x in h_n)}]")
